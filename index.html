@@ -1,263 +1,195 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proposta de TCC | Modernização de Software em Contexto Social</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arquitetura para Elasticidade, Robustez e Manutenibilidade no Processamento de Diários Oficiais Estaduais | MAC0499</title>
+  <meta name="description" content="Trabalho de Formatura Supervisionado (MAC0499, IME-USP) de Gabriela Victor e Muriel Toneli Latorre: um estudo de caso no Querido Diário.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="container">
-            <span class="logo">TCC 2026</span>
-            <ul class="nav-links">
-                <li><a href="#proposta">Proposta</a></li>
-                <li><a href="#metodologia">Metodologia</a></li>
-                <li><a href="#escrita">Escrita do TCC</a></li>
-                <li><a href="#cronograma">Cronograma</a></li>
-                <li><a href="#referencias">Referências</a></li>
-
-                
-            </ul>
-        </div>
-    </nav>
-
-    <header class="hero">
-        <div class="container">
-            <p class="subtitle">Proposta de Trabalho de Conclusão de Curso</p>
-            <h1>Aplicação de Padrões Arquiteturais para Escalabilidade na Coleta de Diários Oficiais: Um Estudo de Caso no Querido Diário</h1>
-            <p class="author">Por: <strong>Gabriela Victor e Muriel Latorre</strong></p>
-            <p class="author">Orientador: <strong> Pedro Henrique Dias Valle</strong> </p>
-            <p class="author">Coorientador: <strong> Paulo Meirelles </strong> </p>
-            
-        </div>
-    </header>
-
-    <main class="container">
-        <article id="proposta">
-            <h2>Resumo da Proposta</h2>
-            <p>
-                O Querido Diário é uma iniciativa de código aberto voltada à coleta, processamento e disponibilização de dados extraídos de diários 
-                oficiais brasileiros, promovendo transparência pública e acesso à informação. Atualmente, a plataforma concentra seus esforços 
-                principalmente na coleta de dados municipais, utilizando uma arquitetura construída ao longo da evolução do projeto.
-                <br>
-                Este trabalho propõe o desenvolvimento de uma nova arquitetura para a coleta automatizada de diários oficiais estaduais, abrangendo 
-                as 26 unidades federativas brasileiras e o Distrito Federal. Além de expandir a cobertura geográfica do projeto, a iniciativa busca 
-                investigar soluções arquiteturais voltadas à escalabilidade, manutenibilidade e facilidade de evolução do sistema.
-                <br>
-                A proposta envolve a análise da arquitetura atualmente utilizada pelo projeto, a identificação de suas limitações em relação à 
-                escalabilidade e o desenvolvimento de uma nova solução arquitetural para os coletores estaduais. Por meio de testes de carga e avaliação 
-                experimental, pretende-se comparar a arquitetura existente com a arquitetura proposta, analisando aspectos como desempenho, utilização de 
-                recursos computacionais e potencial de evolução futura.
-            </p>
-        </article>
-
-        <section id="metodologia">
-            <h2>Metodologia de Pesquisa</h2>
-            <p>A metodologia deste trabalho será conduzida como um estudo de caso aplicado, tendo como objeto de investigação o projeto Querido Diário, 
-                iniciativa de código aberto voltada à coleta e disponibilização de dados provenientes de diários oficiais brasileiros. O objetivo é 
-                analisar a arquitetura atualmente utilizada pelo projeto, propor uma nova solução arquitetural voltada à escalabilidade e implementá-la 
-                no contexto da expansão da coleta de diários oficiais estaduais. </p>
-            <p> O processo de pesquisa e desenvolvimento será dividido em cinco etapas principais: </p>
-
-            <ol>
-                <li><strong>Diagnóstico e Imersão Técnica</strong>
-                    <p> A primeira etapa consiste na compreensão do funcionamento do Querido Diário, incluindo sua arquitetura atual, fluxo de 
-                        processamento, infraestrutura de execução e organização dos repositórios. Serão analisados os componentes responsáveis pela 
-                        coleta de dados, os mecanismos de execução dos raspadores (spiders) e os processos de integração com o restante da plataforma.
-                        <br>
-                        Além da análise técnica, será realizado um levantamento dos requisitos funcionais e não funcionais relacionados à expansão da 
-                        plataforma para a coleta de diários oficiais estaduais.</p>
-                </li>
-
-                <li><strong>Fundamentação Teórica e Análise Arquitetural</strong> 
-                    <p> Nesta etapa será conduzida uma revisão bibliográfica sobre arquitetura de software, escalabilidade de sistemas distribuídos e 
-                        padrões arquiteturais utilizados em aplicações de processamento de dados. A partir desse referencial teórico, serão identificadas 
-                        limitações da arquitetura atualmente empregada pelo Querido Diário e discutidas alternativas de projeto capazes de atender aos 
-                        requisitos de escalabilidade, manutenibilidade e evolução do sistema.
-                        <br>
-                        A análise também contemplará os trade-offs associados às diferentes abordagens arquiteturais encontradas na literatura, 
-                        justificando as decisões adotadas na solução proposta. </p>
-                </li>
-                
-                <li><strong>Projeto e Implementação da Arquitetura Proposta</strong> 
-                    <p> Com base nos resultados das etapas anteriores, será projetada uma nova arquitetura para suportar a coleta de diários oficiais 
-                        estaduais. A implementação terá como escopo inicial a criação e integração dos coletores correspondentes às unidades federativas 
-                        brasileiras, utilizando a nova estrutura arquitetural como ambiente de validação da proposta.
-                        <br>
-                        Durante o desenvolvimento serão adotadas práticas de engenharia de software, incluindo controle de versão, revisão de código e 
-                        documentação das decisões arquiteturais tomadas ao longo do projeto.</p>
-                </li>
-
-                <li><strong>Avaliação dos Resultados e Impacto</strong> 
-                    <p> A avaliação da solução será realizada por meio da comparação entre a arquitetura atualmente utilizada e a arquitetura proposta.
-                        <br>
-                        Serão definidos cenários de execução que permitam analisar aspectos como capacidade de processamento, utilização de recursos 
-                        computacionais, facilidade de manutenção e comportamento sob diferentes cargas de trabalho. Quando aplicável, serão realizados 
-                        testes de carga utilizando um simulador capaz de reproduzir diferentes volumes de execução dos coletores, permitindo observar o 
-                        comportamento do sistema em situações de crescimento da demanda.
-                        <br>
-                        Além das métricas quantitativas, também serão considerados aspectos qualitativos relacionados à experiência dos mantenedores do 
-                        projeto e à viabilidade de adoção da solução no ecossistema do Querido Diário.</p>
-                </li>
-
-                <li><strong>Análise dos Resultados e Consolidação</strong> 
-                    <p> Por fim, os resultados obtidos serão analisados à luz dos objetivos do trabalho e do referencial teórico estudado.
-                        <br>
-                        Serão discutidos os benefícios alcançados, as limitações identificadas durante a implementação e as possibilidades de evolução 
-                        futura da arquitetura proposta. Também será avaliado o potencial da solução como modelo para a expansão gradual dos demais 
-                        coletores do projeto, contribuindo para a sustentabilidade técnica do Querido Diário e para a ampliação de seu impacto social.</p>
-                </li>
-
-            </ol>
-        </section>
-
-        <section id="escrita">
-
-            <h2>Escrita e Documentação do Trabalho</h2>
-            <p>
-                A produção do trabalho acadêmico será conduzida de forma paralela ao desenvolvimento técnico, buscando manter o alinhamento entre a 
-                fundamentação teórica, as decisões de engenharia adotadas e os resultados obtidos ao longo do projeto. A monografia seguirá as diretrizes 
-                do Instituto de Matemática, Estatística e Ciência da Computação da Universidade de São Paulo, integrando aspectos conceituais, experimentais 
-                e extensionistas.
-            </p>
-            
-            <p>
-                O documento será estruturado em capítulos que abordam: (i) o contexto e a motivação do problema, (ii) a revisão de literatura sobre 
-                arquitetura de software, escalabilidade e padrões arquiteturais, (iii) a apresentação do projeto Querido Diário e de sua arquitetura atual, 
-                (iv) a metodologia adotada, (v) o projeto e a implementação da arquitetura proposta, (vi) a avaliação experimental e comparação entre as 
-                soluções analisadas e (vii) a discussão dos resultados e trabalhos futuros.
-            </p>
-            
-            <p>
-                Além da descrição técnica da solução desenvolvida, o trabalho buscará explicitar as decisões arquiteturais tomadas durante o projeto, 
-                os critérios utilizados para sua seleção, os trade-offs envolvidos e as limitações identificadas. Dessa forma, pretende-se contribuir 
-                para a reprodutibilidade do estudo e para a consolidação do conhecimento produzido.
-            </p>
-            
-            <p>
-                Como parte da documentação do projeto, também serão registradas as ferramentas utilizadas durante o desenvolvimento, incluindo eventuais 
-                recursos baseados em inteligência artificial empregados como apoio à implementação, documentação e revisão textual, em conformidade com as 
-                orientações institucionais e do próprio projeto Querido Diário.
-            </p>
-            
-            <p>
-                Por se tratar de um Trabalho de Conclusão de Curso extensionista, a análise dos resultados considerará não apenas aspectos técnicos, mas 
-                também o impacto social da solução proposta. Nesse contexto, será discutido como a evolução arquitetural do Querido Diário pode contribuir 
-                para ampliar a transparência pública, facilitar o acesso a informações governamentais e fortalecer um importante projeto brasileiro de software 
-                livre.
-            </p>
-        </section>
-
-        <section id="cronograma">
-            <h2>Cronograma de Execução</h2>
-            <p>
-                O desenvolvimento do trabalho será distribuído ao longo dos meses, articulando as etapas de diagnóstico, implementação, avaliação e escrita 
-                acadêmica.
-            </p>
-        
-            <div class="gantt">
-                <div class="gantt-header">
-                    <span>Fase</span>
-                    <span>Mai</span>
-                    <span>Jun</span>
-                    <span>Jul</span>
-                    <span>Ago</span>
-                    <span>Set</span>
-                    <span>Out</span>
-                    <span>Nov</span>
-                </div>
-            
-                <div class="gantt-row">
-                    <span>Diagnóstico e Imersão no Ecossistema</span>
-                    <div class="bar" style="grid-column: 2 / 3;"></div>
-                </div>
-            
-                <div class="gantt-row">
-                    <span>Fundamentação Teórica e Análise Arquitetural</span>
-                    <div class="bar" style="grid-column: 3 / 4;"></div>
-                </div>
-            
-                <div class="gantt-row">
-                    <span>Projeto e Implementação da Arquitetura Proposta</span>
-                    <div class="bar" style="grid-column: 4 / 7;"></div>
-                </div>
-            
-                <div class="gantt-row">
-                    <span>Testes de Carga e Validação Experimental</span>
-                    <div class="bar" style="grid-column: 6 / 7;"></div>
-                </div>
-            
-                <div class="gantt-row">
-                    <span>Análise e Avaliação dos Resultados</span>
-                    <div class="bar" style="grid-column: 7 / 8;"></div>
-                </div>
-            
-                <div class="gantt-row">
-                    <span>Escrita da Monografia</span>
-                    <div class="bar writing" style="grid-column: 2 / 9;"></div>
-                </div>
-            
-                <div class="gantt-row">
-                    <span>Revisão e Entrega Final</span>
-                    <div class="bar final" style="grid-column: 8 / 9;"></div>
-                </div>
-            </div>
-            
-        </section>
-
-        <section id="referencias">
-    <h2>Referências</h2>
-
-    <div class="projeto-base">
-        <h3>Projeto Base: Querido Diário</h3>
-
-        <p>
-            O <strong>Querido Diário</strong> é uma iniciativa de código aberto da Open Knowledge Brasil voltada à coleta, processamento e disponibilização 
-            de dados extraídos de diários oficiais brasileiros. O projeto busca transformar documentos frequentemente publicados em formatos pouco acessíveis 
-            em dados estruturados e pesquisáveis, promovendo transparência pública, acesso à informação e controle social.
-        </p>
-    
-        <div class="detalhes-projeto">
-            <h4>Por que este projeto?</h4>
-        
-            <ul>
-                <li>
-                    <strong>Impacto Social:</strong>
-                    Contribui para a democratização do acesso a informações públicas, permitindo que cidadãos, jornalistas, pesquisadores e órgãos de controle 
-                    encontrem e analisem informações governamentais com maior facilidade.
-                </li>
-        
-                <li>
-                    <strong>Ecossistema Consolidado:</strong>
-                    Trata-se de um projeto de software livre em operação, com arquitetura definida, documentação disponível e comunidade ativa de mantenedores 
-                    e colaboradores.
-                </li>
-        
-                <li>
-                    <strong>Desafio de Engenharia Relevante:</strong>
-                    A expansão da coleta para diários oficiais estaduais exige soluções que atendam requisitos de escalabilidade, manutenção e evolução 
-                    contínua da plataforma, tornando o projeto um ambiente adequado para investigação e aplicação de conceitos de arquitetura de software.
-                </li>
-        
-                <li>
-                    <strong>Contribuição Prática:</strong>
-                    Os resultados produzidos pelo trabalho poderão ser incorporados ao próprio ecossistema do Querido Diário, beneficiando diretamente uma 
-                    iniciativa de interesse público e potencialmente servindo como base para futuras expansões da plataforma.
-                </li>
-            </ul>
-        </div>
+  <header class="top">
+    <div class="wrap top-inner">
+      <span class="course">MAC0499 · Trabalho de Formatura Supervisionado</span>
+      <nav>
+        <a href="#resumo">Resumo</a>
+        <a href="#materiais">Materiais</a>
+        <a href="#suplementar">Suplementar</a>
+      </nav>
     </div>
+  </header>
 
-</section>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Bacharelado em Ciência da Computação · IME-USP · 2026</p>
+      <h1>Arquitetura para Elasticidade, Robustez e Manutenibilidade no Processamento de Diários Oficiais Estaduais</h1>
+      <p class="subtitle">Um Estudo de Caso no Querido Diário</p>
 
-    <footer>
-        <div class="container">
-            <p>Universidade de São Paulo &bull; Bacharelado em Ciência da Computação</p>
+      <dl class="people">
+        <div>
+          <dt>Integrantes</dt>
+          <dd>Gabriela Victor</dd>
+          <dd>Muriel Toneli Latorre</dd>
         </div>
-    </footer>
+        <div>
+          <dt>Orientador</dt>
+          <dd>Prof. Dr. Pedro Henrique Dias Valle</dd>
+        </div>
+      </dl>
 
+      <a class="button" href="docs/monografia.pdf" data-doc>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+        Monografia (PDF)
+      </a>
+    </div>
+  </section>
+
+  <main class="wrap">
+
+    <section id="resumo" class="block">
+      <div class="block-head">
+        <h2>Resumo</h2>
+        <div class="lang" role="tablist" aria-label="Idioma do resumo">
+          <button role="tab" aria-selected="true" data-lang="pt">PT</button>
+          <button role="tab" aria-selected="false" data-lang="en">EN</button>
+        </div>
+      </div>
+
+      <div class="abstract" data-panel="pt">
+        <p>Os diários oficiais reúnem atos de interesse público, mas são publicados em formatos e portais diversos, sem consulta integrada. O Querido Diário, projeto de tecnologia cívica da <em>Open Knowledge Brasil</em>, organiza os diários de mais de 500 municípios e planeja chegar aos estados, mas sua arquitetura de processamento extrai os diários em sequência, mantém recursos reservados quando ociosa e se recupera mal de falhas.</p>
+        <p>Este trabalho propõe, implementa e avalia uma nova arquitetura para a coleta e o processamento de diários oficiais estaduais, orientada por elasticidade, robustez e manutenibilidade. Em colaboração com a comunidade do projeto, estendeu-se a coleta aos estados, com o Espírito Santo como piloto, e substituiu-se o processamento sequencial por uma fila de extração consumida por <em>workers</em> escalados automaticamente de zero até um teto, com retentativas e isolamento de diários defeituosos.</p>
+        <p>As duas arquiteturas foram comparadas em um ambiente local e no <em>cluster</em> do projeto e em uma sessão de diagnóstico de falha com uma pessoa mantenedora. A proposta processou rajadas de diários em cerca de 70% do tempo da atual no ambiente local e em um quarto no <em>cluster</em>, reservou cerca de 85% menos memória quando ociosa e isolou diários defeituosos sem perder os demais. Na sessão de diagnóstico, a falha e os diários afetados foram identificados mais facilmente, mas não a causa da falha. Esses ganhos vêm ao custo de uma partida mais lenta e de maior complexidade operacional.</p>
+        <ul class="tags" aria-label="Palavras-chave">
+          <li>Arquitetura de software</li><li>Diários oficiais</li><li>Elasticidade</li><li>Robustez</li><li>Manutenibilidade</li><li>Processamento assíncrono</li><li>Kubernetes</li><li>Tecnologia cívica</li>
+        </ul>
+      </div>
+
+      <div class="abstract" data-panel="en" lang="en" hidden>
+        <p class="en-title">Architecture for Elasticity, Robustness, and Maintainability in the Processing of State Official Gazettes: A Case Study on Querido Diário</p>
+        <p>Official gazettes gather acts of public interest, but they are published in diverse formats and portals, without integrated search. Querido Diário, a civic technology project by <em>Open Knowledge Brasil</em>, organizes the gazettes of more than 500 municipalities and plans to cover the states, but its processing architecture extracts gazettes sequentially, keeps resources reserved while idle, and recovers poorly from failures.</p>
+        <p>This work proposes, implements, and evaluates a new architecture for collecting and processing state official gazettes, guided by elasticity, robustness, and maintainability. In collaboration with the project community, collection was extended to the states, with Espírito Santo as a pilot, and sequential processing was replaced by an extraction queue consumed by workers that scale automatically from zero up to a ceiling, with retries and isolation of faulty gazettes.</p>
+        <p>Both architectures were compared in a local environment, on the project cluster, and in a failure diagnosis session with a project maintainer. The proposal processed bursts of gazettes in about 70% of the time of the current one locally and in a quarter of it on the cluster, reserved about 85% less memory while idle, and isolated faulty gazettes without losing the others. In the diagnosis session, the failure and the affected gazettes were identified more easily, but not the cause of the failure. These gains come at the cost of a slower start and greater operational complexity.</p>
+        <ul class="tags" aria-label="Keywords">
+          <li>Software architecture</li><li>Official gazettes</li><li>Elasticity</li><li>Robustness</li><li>Maintainability</li><li>Asynchronous processing</li><li>Kubernetes</li><li>Civic technology</li>
+        </ul>
+      </div>
+
+      <div class="stats">
+        <div><strong>~70%</strong><span>do tempo da arquitetura atual para processar rajadas no ambiente local</span></div>
+        <div><strong>¼</strong><span>do tempo no <em>cluster</em> do projeto</span></div>
+        <div><strong>~85%</strong><span>menos memória reservada quando ociosa</span></div>
+      </div>
+    </section>
+
+    <section id="materiais" class="block">
+      <div class="block-head"><h2>Materiais</h2></div>
+      <div class="cards">
+        <a class="card" href="docs/monografia.pdf" data-doc>
+          <span class="kind">PDF</span>
+          <h3>Monografia</h3>
+          <p>O texto completo do trabalho.</p>
+        </a>
+        <a class="card" href="docs/poster.pdf" data-doc>
+          <span class="kind">PDF</span>
+          <h3>Pôster</h3>
+          <p>Síntese visual do problema, da arquitetura e dos resultados.</p>
+        </a>
+        <a class="card" href="docs/slides.pdf" data-doc>
+          <span class="kind">PDF</span>
+          <h3>Slides</h3>
+          <p>Apresentação do trabalho.</p>
+        </a>
+        <a class="card" href="proposta.html">
+          <span class="kind">Página</span>
+          <h3>Proposta</h3>
+          <p>A proposta inicial, com metodologia e cronograma.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="suplementar" class="block">
+      <div class="block-head"><h2>Material suplementar</h2></div>
+      <p class="lead">O código e a documentação produzidos no trabalho foram contribuídos aos repositórios do Querido Diário, da <em>Open Knowledge Brasil</em>, e seguem as licenças de cada repositório.</p>
+      <ul class="repos">
+        <li>
+          <a href="https://github.com/okfn-brasil/querido-diario-estados">querido-diario-estados</a>
+          <span>Decisões de arquitetura (ADRs), protocolo experimental, cenários de avaliação, simulador de carga e resultados das campanhas.</span>
+        </li>
+        <li>
+          <a href="https://github.com/okfn-brasil/querido-diario-data-processing">querido-diario-data-processing</a>
+          <span>Fila de extração com Celery e Redis, métricas do pipeline e testes.</span>
+        </li>
+        <li>
+          <a href="https://github.com/okfn-brasil/querido-diario-deployment">querido-diario-deployment</a>
+          <span>Escalonamento automático com KEDA, ambiente local com kind e observabilidade com Prometheus e Grafana.</span>
+        </li>
+        <li>
+          <a href="https://github.com/okfn-brasil/querido-diario">querido-diario</a>
+          <span>Territórios dos governos estaduais e raspador do Diário Oficial do Espírito Santo.</span>
+        </li>
+        <li>
+          <a href="https://github.com/okfn-brasil/querido-diario-api">querido-diario-api</a>
+          <span>Suporte aos territórios estaduais na busca da API.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!--
+    Apreciação pessoal e crítica (opcional): descomente quando os textos estiverem prontos.
+
+    <section id="apreciacao" class="block">
+      <div class="block-head"><h2>Apreciação pessoal</h2></div>
+      <div class="voices">
+        <article>
+          <h3>Gabriela Victor</h3>
+          <p>…</p>
+        </article>
+        <article>
+          <h3>Muriel Toneli Latorre</h3>
+          <p>…</p>
+        </article>
+      </div>
+    </section>
+    -->
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Instituto de Matemática, Estatística e Ciência da Computação · Universidade de São Paulo</p>
+    </div>
+  </footer>
+
+  <script>
+    // Alterna o resumo entre português e inglês.
+    document.querySelectorAll('.lang button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.lang button').forEach(function (b) {
+          b.setAttribute('aria-selected', String(b === btn));
+        });
+        document.querySelectorAll('[data-panel]').forEach(function (p) {
+          p.hidden = p.dataset.panel !== btn.dataset.lang;
+        });
+      });
+    });
+
+    // Documentos ainda não publicados aparecem como "em breve":
+    // basta colocar o PDF em docs/ para o link se ativar sozinho.
+    document.querySelectorAll('[data-doc]').forEach(function (el) {
+      var href = el.getAttribute('href');
+      fetch(href, { method: 'HEAD' })
+        .then(function (r) { if (!r.ok) throw 0; })
+        .catch(function () {
+          el.classList.add('pending');
+          el.removeAttribute('href');
+          el.setAttribute('aria-disabled', 'true');
+          el.setAttribute('title', 'Em breve');
+        });
+    });
+  </script>
 </body>
 </html>
