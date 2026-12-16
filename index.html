@@ -41,7 +41,7 @@
         </div>
       </dl>
 
-      <a class="button" href="docs/monografia.pdf" data-doc>
+      <a class="button" href="docs/monografia.pdf">
         Ler a monografia
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
       </a>
@@ -84,19 +84,19 @@
     <section id="materiais" class="block">
       <div class="block-head"><p class="label">02 — Materiais</p></div>
       <div class="cards">
-        <a class="card" href="docs/monografia.pdf" data-doc>
+        <a class="card" href="docs/monografia.pdf">
           <span class="kind">PDF</span>
           <h3>Monografia</h3>
           <p>O texto completo do trabalho.</p>
           <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
-        <a class="card" href="docs/poster.pdf" data-doc>
+        <a class="card" href="docs/poster.pdf">
           <span class="kind">PDF</span>
           <h3>Pôster</h3>
           <p>Síntese visual do problema, da arquitetura e dos resultados.</p>
           <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
-        <a class="card" href="docs/slides.pdf" data-doc>
+        <a class="card" href="docs/slides.pdf">
           <span class="kind">PDF</span>
           <h3>Slides</h3>
           <p>Apresentação do trabalho.</p>
@@ -188,20 +188,6 @@
           p.hidden = p.dataset.panel !== btn.dataset.lang;
         });
       });
-    });
-
-    // Documentos ainda não publicados aparecem como "em breve":
-    // basta colocar o PDF em docs/ para o link se ativar sozinho.
-    document.querySelectorAll('[data-doc]').forEach(function (el) {
-      var href = el.getAttribute('href');
-      fetch(href, { method: 'HEAD' })
-        .then(function (r) { if (!r.ok) throw 0; })
-        .catch(function () {
-          el.classList.add('pending');
-          el.removeAttribute('href');
-          el.setAttribute('aria-disabled', 'true');
-          el.setAttribute('title', 'Em breve');
-        });
     });
   </script>
 </body>
