@@ -7,14 +7,14 @@
   <meta name="description" content="Trabalho de Formatura Supervisionado (MAC0499, IME-USP) de Gabriela Victor e Muriel Toneli Latorre: um estudo de caso no Querido Diário.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <header class="top">
-    <div class="wrap top-inner">
-      <span class="course">MAC0499 · Trabalho de Formatura Supervisionado</span>
+    <div class="top-inner">
+      <a class="brand" href="#"><span class="dot"></span>MAC0499</a>
       <nav>
         <a href="#resumo">Resumo</a>
         <a href="#materiais">Materiais</a>
@@ -25,7 +25,7 @@
 
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Bacharelado em Ciência da Computação · IME-USP · 2026</p>
+      <p class="label">Trabalho de Formatura Supervisionado · IME-USP · 2026</p>
       <h1>Arquitetura para Elasticidade, Robustez e Manutenibilidade no Processamento de Diários Oficiais Estaduais</h1>
       <p class="subtitle">Um Estudo de Caso no Querido Diário</p>
 
@@ -42,8 +42,8 @@
       </dl>
 
       <a class="button" href="docs/monografia.pdf" data-doc>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
-        Monografia (PDF)
+        Ler a monografia
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
       </a>
     </div>
   </section>
@@ -52,14 +52,16 @@
 
     <section id="resumo" class="block">
       <div class="block-head">
-        <h2>Resumo</h2>
+        <p class="label">01 — Resumo</p>
         <div class="lang" role="tablist" aria-label="Idioma do resumo">
+          <span class="lang-pill" aria-hidden="true"></span>
           <button role="tab" aria-selected="true" data-lang="pt">PT</button>
           <button role="tab" aria-selected="false" data-lang="en">EN</button>
         </div>
       </div>
 
       <div class="abstract" data-panel="pt">
+        <h2 class="abstract-title">Arquitetura para Elasticidade, Robustez e Manutenibilidade no Processamento de Diários Oficiais Estaduais: Um Estudo de Caso no Querido Diário</h2>
         <p>Os diários oficiais reúnem atos de interesse público, mas são publicados em formatos e portais diversos, sem consulta integrada. O Querido Diário, projeto de tecnologia cívica da <em>Open Knowledge Brasil</em>, organiza os diários de mais de 500 municípios e planeja chegar aos estados, mas sua arquitetura de processamento extrai os diários em sequência, mantém recursos reservados quando ociosa e se recupera mal de falhas.</p>
         <p>Este trabalho propõe, implementa e avalia uma nova arquitetura para a coleta e o processamento de diários oficiais estaduais, orientada por elasticidade, robustez e manutenibilidade. Em colaboração com a comunidade do projeto, estendeu-se a coleta aos estados, com o Espírito Santo como piloto, e substituiu-se o processamento sequencial por uma fila de extração consumida por <em>workers</em> escalados automaticamente de zero até um teto, com retentativas e isolamento de diários defeituosos.</p>
         <p>As duas arquiteturas foram comparadas em um ambiente local e no <em>cluster</em> do projeto e em uma sessão de diagnóstico de falha com uma pessoa mantenedora. A proposta processou rajadas de diários em cerca de 70% do tempo da atual no ambiente local e em um quarto no <em>cluster</em>, reservou cerca de 85% menos memória quando ociosa e isolou diários defeituosos sem perder os demais. Na sessão de diagnóstico, a falha e os diários afetados foram identificados mais facilmente, mas não a causa da falha. Esses ganhos vêm ao custo de uma partida mais lenta e de maior complexidade operacional.</p>
@@ -69,7 +71,7 @@
       </div>
 
       <div class="abstract" data-panel="en" lang="en" hidden>
-        <p class="en-title">Architecture for Elasticity, Robustness, and Maintainability in the Processing of State Official Gazettes: A Case Study on Querido Diário</p>
+        <h2 class="abstract-title">Architecture for Elasticity, Robustness, and Maintainability in the Processing of State Official Gazettes: A Case Study on Querido Diário</h2>
         <p>Official gazettes gather acts of public interest, but they are published in diverse formats and portals, without integrated search. Querido Diário, a civic technology project by <em>Open Knowledge Brasil</em>, organizes the gazettes of more than 500 municipalities and plans to cover the states, but its processing architecture extracts gazettes sequentially, keeps resources reserved while idle, and recovers poorly from failures.</p>
         <p>This work proposes, implements, and evaluates a new architecture for collecting and processing state official gazettes, guided by elasticity, robustness, and maintainability. In collaboration with the project community, collection was extended to the states, with Espírito Santo as a pilot, and sequential processing was replaced by an extraction queue consumed by workers that scale automatically from zero up to a ceiling, with retries and isolation of faulty gazettes.</p>
         <p>Both architectures were compared in a local environment, on the project cluster, and in a failure diagnosis session with a project maintainer. The proposal processed bursts of gazettes in about 70% of the time of the current one locally and in a quarter of it on the cluster, reserved about 85% less memory while idle, and isolated faulty gazettes without losing the others. In the diagnosis session, the failure and the affected gazettes were identified more easily, but not the cause of the failure. These gains come at the cost of a slower start and greater operational complexity.</p>
@@ -77,48 +79,55 @@
           <li>Software architecture</li><li>Official gazettes</li><li>Elasticity</li><li>Robustness</li><li>Maintainability</li><li>Asynchronous processing</li><li>Kubernetes</li><li>Civic technology</li>
         </ul>
       </div>
-
-      <div class="stats">
-        <div><strong>~70%</strong><span>do tempo da arquitetura atual para processar rajadas no ambiente local</span></div>
-        <div><strong>¼</strong><span>do tempo no <em>cluster</em> do projeto</span></div>
-        <div><strong>~85%</strong><span>menos memória reservada quando ociosa</span></div>
-      </div>
     </section>
 
     <section id="materiais" class="block">
-      <div class="block-head"><h2>Materiais</h2></div>
+      <div class="block-head"><p class="label">02 — Materiais</p></div>
       <div class="cards">
         <a class="card" href="docs/monografia.pdf" data-doc>
           <span class="kind">PDF</span>
           <h3>Monografia</h3>
           <p>O texto completo do trabalho.</p>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
         <a class="card" href="docs/poster.pdf" data-doc>
           <span class="kind">PDF</span>
           <h3>Pôster</h3>
           <p>Síntese visual do problema, da arquitetura e dos resultados.</p>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
         <a class="card" href="docs/slides.pdf" data-doc>
           <span class="kind">PDF</span>
           <h3>Slides</h3>
           <p>Apresentação do trabalho.</p>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
         <a class="card" href="proposta.html">
           <span class="kind">Página</span>
           <h3>Proposta</h3>
           <p>A proposta inicial, com metodologia e cronograma.</p>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
       </div>
     </section>
 
     <section id="suplementar" class="block">
-      <div class="block-head"><h2>Material suplementar</h2></div>
-      <p class="lead">O código e a documentação produzidos no trabalho foram contribuídos aos repositórios do Querido Diário, da <em>Open Knowledge Brasil</em>, e seguem as licenças de cada repositório.</p>
+      <div class="block-head"><p class="label">03 — Material suplementar</p></div>
+
+      <a class="feature" href="https://github.com/okfn-brasil/querido-diario-estados">
+        <div class="feature-head">
+          <span class="kind">Repositório do trabalho</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </div>
+        <h3 class="mono">okfn-brasil/querido-diario-estados</h3>
+        <p>Onde o trabalho foi organizado junto à comunidade do Querido Diário: decisões de arquitetura (ADRs), protocolo experimental, cenários de avaliação, simulador de carga, scripts e os resultados das campanhas de experimentos.</p>
+        <ul class="chips">
+          <li>docs</li><li>simulador</li><li>scripts</li><li>resultados</li>
+        </ul>
+      </a>
+
+      <p class="sub">Demais repositórios do ecossistema envolvidos no trabalho</p>
       <ul class="repos">
-        <li>
-          <a href="https://github.com/okfn-brasil/querido-diario-estados">querido-diario-estados</a>
-          <span>Decisões de arquitetura (ADRs), protocolo experimental, cenários de avaliação, simulador de carga e resultados das campanhas.</span>
-        </li>
         <li>
           <a href="https://github.com/okfn-brasil/querido-diario-data-processing">querido-diario-data-processing</a>
           <span>Fila de extração com Celery e Redis, métricas do pipeline e testes.</span>
@@ -135,14 +144,23 @@
           <a href="https://github.com/okfn-brasil/querido-diario-api">querido-diario-api</a>
           <span>Suporte aos territórios estaduais na busca da API.</span>
         </li>
+        <li>
+          <a href="https://github.com/okfn-brasil/querido-diario-frontend">querido-diario-frontend</a>
+          <span>Interface de busca, pela qual os diários do Espírito Santo passaram a ser encontrados sem mudanças no código.</span>
+        </li>
+        <li>
+          <a href="https://github.com/okfn-brasil/querido-diario-backend">querido-diario-backend</a>
+          <span>Já usava Celery e Redis, o que orientou a escolha da biblioteca e do <em>broker</em> da fila de extração.</span>
+        </li>
       </ul>
+      <p class="note">Os repositórios são da <em>Open Knowledge Brasil</em>, e o código contribuído segue a licença de cada um.</p>
     </section>
 
     <!--
     Apreciação pessoal e crítica (opcional): descomente quando os textos estiverem prontos.
 
     <section id="apreciacao" class="block">
-      <div class="block-head"><h2>Apreciação pessoal</h2></div>
+      <div class="block-head"><p class="label">04 — Apreciação pessoal</p></div>
       <div class="voices">
         <article>
           <h3>Gabriela Victor</h3>
@@ -159,18 +177,21 @@
   </main>
 
   <footer>
-    <div class="wrap">
-      <p>Instituto de Matemática, Estatística e Ciência da Computação · Universidade de São Paulo</p>
+    <div class="wrap foot">
+      <span>Bacharelado em Ciência da Computação</span>
+      <span>Instituto de Matemática, Estatística e Ciência da Computação · Universidade de São Paulo</span>
     </div>
   </footer>
 
   <script>
     // Alterna o resumo entre português e inglês.
-    document.querySelectorAll('.lang button').forEach(function (btn) {
+    var lang = document.querySelector('.lang');
+    lang.querySelectorAll('button').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        document.querySelectorAll('.lang button').forEach(function (b) {
+        lang.querySelectorAll('button').forEach(function (b) {
           b.setAttribute('aria-selected', String(b === btn));
         });
+        lang.dataset.active = btn.dataset.lang;
         document.querySelectorAll('[data-panel]').forEach(function (p) {
           p.hidden = p.dataset.panel !== btn.dataset.lang;
         });
