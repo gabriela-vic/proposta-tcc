@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arquitetura para Elasticidade, Robustez e Manutenibilidade no Processamento de Diários Oficiais Estaduais | MAC0499</title>
+  <title>Arquitetura para Elasticidade, Robustez e Manutenibilidade no Processamento de Diários Oficiais Estaduais | MAC0499 · MAC0500</title>
   <meta name="description" content="Trabalho de Formatura Supervisionado (MAC0499, IME-USP) de Gabriela Victor e Muriel Toneli Latorre: um estudo de caso no Querido Diário.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 
   <header class="top">
     <div class="top-inner">
-      <a class="brand" href="#"><span class="dot"></span>MAC0499</a>
+      <a class="brand" href="#"><span class="dot"></span>MAC0499 · MAC0500</a>
       <nav>
         <a href="#resumo">Resumo</a>
         <a href="#materiais">Materiais</a>
@@ -114,20 +114,12 @@
     <section id="suplementar" class="block">
       <div class="block-head"><p class="label">03 — Material suplementar</p></div>
 
-      <a class="feature" href="https://github.com/okfn-brasil/querido-diario-estados">
-        <div class="feature-head">
-          <span class="kind">Repositório do trabalho</span>
-          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </div>
-        <h3 class="mono">okfn-brasil/querido-diario-estados</h3>
-        <p>Onde o trabalho foi organizado junto à comunidade do Querido Diário: decisões de arquitetura (ADRs), protocolo experimental, cenários de avaliação, simulador de carga, scripts e os resultados das campanhas de experimentos.</p>
-        <ul class="chips">
-          <li>docs</li><li>simulador</li><li>scripts</li><li>resultados</li>
-        </ul>
-      </a>
-
-      <p class="sub">Demais repositórios do ecossistema envolvidos no trabalho</p>
+      <p class="lead">Repositórios do Querido Diário, da <em>Open Knowledge Brasil</em>, em que o trabalho foi desenvolvido.</p>
       <ul class="repos">
+        <li class="main-repo">
+          <a href="https://github.com/okfn-brasil/querido-diario-estados">querido-diario-estados</a>
+          <span><em class="badge">Repositório do trabalho</em>Decisões de arquitetura (ADRs), protocolo experimental, cenários de avaliação, simulador de carga, scripts e resultados das campanhas de experimentos.</span>
+        </li>
         <li>
           <a href="https://github.com/okfn-brasil/querido-diario-data-processing">querido-diario-data-processing</a>
           <span>Fila de extração com Celery e Redis, métricas do pipeline e testes.</span>
@@ -153,7 +145,7 @@
           <span>Já usava Celery e Redis, o que orientou a escolha da biblioteca e do <em>broker</em> da fila de extração.</span>
         </li>
       </ul>
-      <p class="note">Os repositórios são da <em>Open Knowledge Brasil</em>, e o código contribuído segue a licença de cada um.</p>
+      <p class="note">O código contribuído segue a licença de cada repositório.</p>
     </section>
 
     <!--
